@@ -88,6 +88,53 @@
     else { pianoNote(q.notes[0], t, gap); pianoNote(q.notes[1], t + gap, 1.6); }
   }
 
+
+  // ---------- strings: English default, translations keyed by <html lang> ----------
+  var L10N = {
+    de: { iv: ['Kleine Sekunde', 'Große Sekunde', 'Kleine Terz', 'Große Terz', 'Reine Quarte', 'Tritonus', 'Reine Quinte', 'Kleine Sexte', 'Große Sexte', 'Kleine Septime', 'Große Septime', 'Oktave'],
+      mode: { up: 'aufwärts', down: 'abwärts', together: 'harmonisch (zusammen)' }, th: ['Intervall', 'Richtig', 'Trefferquote'],
+      empty: 'Beantworte ein paar Fragen, um deine Trefferquote für jedes Intervall zu sehen.', prompt: 'Welches Intervall ist das? ({m})',
+      ok: 'Richtig: {iv}, {a} bis {b}.', bad: 'Nicht ganz. Richtig war {iv}, {a} bis {b}.', play: '{iv} abspielen',
+      pick: 'Wähle mindestens zwei Intervalle und eine Richtung.', set: '{n} Intervalle, {m}.', newq: 'Neue Frage', reset: 'Punktestand und Statistik pro Intervall zurücksetzen?' },
+    es: { iv: ['Segunda menor', 'Segunda mayor', 'Tercera menor', 'Tercera mayor', 'Cuarta justa', 'Tritono', 'Quinta justa', 'Sexta menor', 'Sexta mayor', 'Séptima menor', 'Séptima mayor', 'Octava'],
+      mode: { up: 'ascendente', down: 'descendente', together: 'armónico (a la vez)' }, th: ['Intervalo', 'Aciertos', 'Precisión'],
+      empty: 'Responde unas preguntas para ver tu precisión en cada intervalo.', prompt: '¿Qué intervalo es? ({m})',
+      ok: 'Correcto: {iv}, de {a} a {b}.', bad: 'Casi. Era {iv}, de {a} a {b}.', play: 'Tocar {iv}',
+      pick: 'Elige al menos dos intervalos y una dirección.', set: '{n} intervalos, {m}.', newq: 'Nueva pregunta', reset: '¿Reiniciar tu puntuación y las estadísticas por intervalo?' },
+    fr: { iv: ['Seconde mineure', 'Seconde majeure', 'Tierce mineure', 'Tierce majeure', 'Quarte juste', 'Triton', 'Quinte juste', 'Sixte mineure', 'Sixte majeure', 'Septième mineure', 'Septième majeure', 'Octave'],
+      mode: { up: 'ascendant', down: 'descendant', together: 'harmonique (ensemble)' }, th: ['Intervalle', 'Justes', 'Précision'],
+      empty: 'Répondez à quelques questions pour voir votre précision pour chaque intervalle.', prompt: 'Quel est cet intervalle ? ({m})',
+      ok: 'Exact : {iv}, de {a} à {b}.', bad: 'Pas tout à fait. C’était {iv}, de {a} à {b}.', play: 'Jouer {iv}',
+      pick: 'Choisissez au moins deux intervalles et une direction.', set: '{n} intervalles, {m}.', newq: 'Nouvelle question', reset: 'Réinitialiser votre score et les statistiques par intervalle ?' },
+    ja: { iv: ['短2度', '長2度', '短3度', '長3度', '完全4度', '増4度（三全音）', '完全5度', '短6度', '長6度', '短7度', '長7度', 'オクターブ'],
+      mode: { up: '上行', down: '下行', together: '和声音程（同時）' }, th: ['音程', '正解', '正答率'],
+      empty: '何問か答えると、音程ごとの正答率が表示されます。', prompt: 'この音程は？（{m}）',
+      ok: '正解：{iv}（{a} → {b}）', bad: '惜しい。正解は {iv}（{a} → {b}）', play: '{iv}を鳴らす',
+      pick: '音程を2つ以上、方向を1つ以上選んでください。', set: '{n}種類の音程、{m}', newq: '次の問題', reset: 'スコアと音程ごとの記録をリセットしますか？' },
+    ko: { iv: ['단2도', '장2도', '단3도', '장3도', '완전4도', '트라이톤', '완전5도', '단6도', '장6도', '단7도', '장7도', '옥타브'],
+      mode: { up: '상행', down: '하행', together: '화성 음정(동시)' }, th: ['음정', '정답', '정답률'],
+      empty: '몇 문제를 풀면 음정별 정답률이 표시됩니다.', prompt: '이 음정은 무엇일까요? ({m})',
+      ok: '정답: {iv}, {a} → {b}', bad: '아쉬워요. 정답은 {iv}, {a} → {b}', play: '{iv} 재생',
+      pick: '음정을 두 개 이상, 방향을 하나 이상 고르세요.', set: '음정 {n}개, {m}', newq: '새 문제', reset: '점수와 음정별 기록을 초기화할까요?' },
+    'zh-Hans': { iv: ['小二度', '大二度', '小三度', '大三度', '纯四度', '三全音', '纯五度', '小六度', '大六度', '小七度', '大七度', '八度'],
+      mode: { up: '上行', down: '下行', together: '和声音程（同时）' }, th: ['音程', '答对', '正确率'],
+      empty: '答几道题后，这里会显示每个音程的正确率。', prompt: '这是什么音程？（{m}）',
+      ok: '答对了：{iv}，{a} 到 {b}。', bad: '差一点。正确答案是{iv}，{a} 到 {b}。', play: '播放{iv}',
+      pick: '请至少选择两个音程和一个方向。', set: '{n} 个音程，{m}。', newq: '下一题', reset: '要重置分数和各音程的统计吗？' },
+    'zh-Hant': { iv: ['小二度', '大二度', '小三度', '大三度', '完全四度', '三全音', '完全五度', '小六度', '大六度', '小七度', '大七度', '八度'],
+      mode: { up: '上行', down: '下行', together: '和聲音程（同時）' }, th: ['音程', '答對', '正確率'],
+      empty: '答幾題後，這裡會顯示每個音程的正確率。', prompt: '這是什麼音程？（{m}）',
+      ok: '答對了：{iv}，{a} 到 {b}。', bad: '差一點。正確答案是{iv}，{a} 到 {b}。', play: '播放{iv}',
+      pick: '請至少選擇兩個音程和一個方向。', set: '{n} 個音程，{m}。', newq: '下一題', reset: '要重設分數和各音程的統計嗎？' }
+  };
+  var EN = { mode: { up: 'ascending', down: 'descending', together: 'harmonic (together)' }, th: ['Interval', 'Right', 'Accuracy'],
+    empty: 'Answer a few questions to see your accuracy for each interval.', prompt: 'Which interval is this? ({m})',
+    ok: 'Correct: {iv}, {a} to {b}.', bad: 'Not quite. The answer was {iv}, {a} to {b}.', play: 'Play {iv}',
+    pick: 'Pick at least two intervals and one direction.', set: '{n} intervals, {m}.', newq: 'New question', reset: 'Reset your score and per-interval stats?' };
+  var T = L10N[document.documentElement.lang] || EN;
+  function fmt(s, o) { return s.replace(/\{(\w+)\}/g, function (_, k) { return o[k]; }); }
+  function ivName(semi) { return T.iv ? T.iv[semi - 1] : byShort(semi).name; }
+
   // ---------- UI ----------
   var $ = function (id) { return document.getElementById(id); };
   var stats = emptyStats(), q = null, answered = false, settings = { semis: [4, 7, 12], modes: ['up'] };
@@ -103,21 +150,21 @@
     try { localStorage.setItem('cadenza.intervals.stats', JSON.stringify(stats)); localStorage.setItem('cadenza.intervals.settings', JSON.stringify(settings)); } catch (e) {}
   }
 
-  var MODE_LABEL = { up: 'ascending', down: 'descending', together: 'harmonic (together)' };
+  var MODE_LABEL = T.mode;
   function renderScore() {
     $('score').textContent = stats.correct + ' / ' + stats.total + (stats.total ? ' (' + Math.round(100 * stats.correct / stats.total) + '%)' : '');
     $('streak').textContent = stats.streak; $('best').textContent = stats.best;
     var rows = INTERVALS.map(function (iv) {
       var p = stats.per[iv.semi]; if (!p || !p.n) return '';
-      return '<tr><td>' + iv.name + '</td><td>' + p.c + ' / ' + p.n + '</td><td>' + Math.round(100 * p.c / p.n) + '%</td></tr>';
+      return '<tr><td>' + ivName(iv.semi) + '</td><td>' + p.c + ' / ' + p.n + '</td><td>' + Math.round(100 * p.c / p.n) + '%</td></tr>';
     }).join('');
-    $('per').innerHTML = rows ? '<tr><th>Interval</th><th>Right</th><th>Accuracy</th></tr>' + rows : '<tr><td>Answer a few questions to see your accuracy for each interval.</td></tr>';
+    $('per').innerHTML = rows ? '<tr><th>' + T.th.join('</th><th>') + '</th></tr>' + rows : '<tr><td>' + T.empty + '</td></tr>';
   }
   function renderAnswers() {
     var box = $('answers'); box.innerHTML = '';
     INTERVALS.forEach(function (iv) {
       if (settings.semis.indexOf(iv.semi) < 0) return;
-      var b = document.createElement('button'); b.type = 'button'; b.textContent = iv.name; b.dataset.semi = iv.semi;
+      var b = document.createElement('button'); b.type = 'button'; b.textContent = ivName(iv.semi); b.dataset.semi = iv.semi;
       b.addEventListener('click', function () { answer(iv.semi, b); });
       box.appendChild(b);
     });
@@ -125,7 +172,7 @@
   function next() {
     q = makeQuestion(settings.semis, settings.modes, Math.random, q); answered = false;
     renderAnswers();
-    $('prompt').textContent = 'Which interval is this? (' + MODE_LABEL[q.mode] + ')';
+    $('prompt').textContent = fmt(T.prompt, { m: MODE_LABEL[q.mode] });
     $('feedback').textContent = ''; $('feedback').className = 'status';
     $('compare').hidden = true; $('next').hidden = true;
     playQuestion(q, $('slow').checked);
@@ -135,12 +182,12 @@
     answered = true;
     var ok = semi === q.semi;
     record(stats, q.semi, ok); save(); renderScore();
-    var right = byShort(q.semi).name;
+    var right = ivName(q.semi);
     var btns = $('answers').children;
     for (var i = 0; i < btns.length; i++) { var s = Number(btns[i].dataset.semi); if (s === q.semi) btns[i].className = 'right'; else if (btns[i] === btn) btns[i].className = 'wrong'; btns[i].disabled = true; }
     $('feedback').className = 'status ' + (ok ? 'good' : 'err');
-    $('feedback').textContent = (ok ? 'Correct: ' : 'Not quite. The answer was ') + right + ', ' + noteName(q.notes[0]) + ' to ' + noteName(q.notes[1]) + '.';
-    if (!ok) { $('compare').hidden = false; $('mine').dataset.semi = semi; $('mine').textContent = 'Play ' + byShort(semi).name; $('theirs').textContent = 'Play ' + right; }
+    $('feedback').textContent = fmt(ok ? T.ok : T.bad, { iv: right, a: noteName(q.notes[0]), b: noteName(q.notes[1]) });
+    if (!ok) { $('compare').hidden = false; $('mine').dataset.semi = semi; $('mine').textContent = fmt(T.play, { iv: ivName(semi) }); $('theirs').textContent = fmt(T.play, { iv: right }); }
     $('next').hidden = false; $('next').focus();
   }
   function playAs(semi) {
@@ -151,8 +198,8 @@
     var semis = [], modes = [];
     INTERVALS.forEach(function (iv) { if ($('iv' + iv.semi).checked) semis.push(iv.semi); });
     MODES.forEach(function (m) { if ($('mode-' + m).checked) modes.push(m); });
-    if (semis.length < 2 || !modes.length) { $('setmsg').textContent = 'Pick at least two intervals and one direction.'; $('setmsg').className = 'status err'; return false; }
-    $('setmsg').textContent = semis.length + ' intervals, ' + modes.map(function (m) { return MODE_LABEL[m]; }).join(' + ') + '.'; $('setmsg').className = 'status';
+    if (semis.length < 2 || !modes.length) { $('setmsg').textContent = T.pick; $('setmsg').className = 'status err'; return false; }
+    $('setmsg').textContent = fmt(T.set, { n: semis.length, m: modes.map(function (m) { return MODE_LABEL[m]; }).join(' + ') }); $('setmsg').className = 'status';
     settings = { semis: semis, modes: modes }; save(); return true;
   }
   function applySettingsToForm() {
@@ -164,7 +211,7 @@
     var box = $('ivset');
     INTERVALS.forEach(function (iv) {
       var l = document.createElement('label'); l.className = 'chk';
-      l.innerHTML = '<input type="checkbox" id="iv' + iv.semi + '"> ' + iv.name;
+      l.innerHTML = '<input type="checkbox" id="iv' + iv.semi + '"> ' + ivName(iv.semi);
       box.appendChild(l);
     });
     applySettingsToForm(); readSettings(); renderScore();
@@ -172,12 +219,12 @@
     $('modes').addEventListener('change', readSettings);
     $('preset-easy').addEventListener('click', function () { settings = { semis: [4, 7, 12], modes: ['up'] }; applySettingsToForm(); readSettings(); });
     $('preset-all').addEventListener('click', function () { settings = { semis: INTERVALS.map(function (i) { return i.semi; }), modes: MODES.slice() }; applySettingsToForm(); readSettings(); });
-    $('start').addEventListener('click', function () { if (readSettings()) { $('start').textContent = 'New question'; next(); } });
+    $('start').addEventListener('click', function () { if (readSettings()) { $('start').textContent = T.newq; next(); } });
     $('replay').addEventListener('click', function () { if (q) playQuestion(q, $('slow').checked); });
     $('next').addEventListener('click', next);
     $('theirs').addEventListener('click', function () { if (q) playQuestion(q, $('slow').checked); });
     $('mine').addEventListener('click', function () { if (q) playAs(Number($('mine').dataset.semi)); });
-    $('reset').addEventListener('click', function () { if (confirm('Reset your score and per-interval stats?')) { stats = emptyStats(); save(); renderScore(); } });
+    $('reset').addEventListener('click', function () { if (confirm(T.reset)) { stats = emptyStats(); save(); renderScore(); } });
     document.addEventListener('keydown', function (e) {
       var tag = (e.target && e.target.tagName) || '';
       if (/INPUT|SELECT|TEXTAREA/.test(tag) || e.metaKey || e.ctrlKey || e.altKey) return;
